@@ -27,13 +27,32 @@ export const EDIT_INTERVAL_DAYS = 30;
 export const MIN_PHOTOS = 2;
 export const MAX_PHOTOS = 10;
 
-/** Tipos de equipamento (skate elétrico e jetboard: decisão de 22/10/2026). */
-export type EquipmentType = "scooter" | "ebike" | "eskate" | "jetboard";
+/**
+ * Tipos de equipamento (skate elétrico e jetboard: decisão de 22/10/2026;
+ * pranchas de surf e de wakeboard: decisão de 30/12/2026).
+ */
+export type EquipmentType = "scooter" | "ebike" | "eskate" | "jetboard" | "surfboard" | "wakeboard";
 
-export const equipmentTypes: EquipmentType[] = ["scooter", "ebike", "eskate", "jetboard"];
+export const equipmentTypes: EquipmentType[] = ["scooter", "ebike", "eskate", "jetboard", "surfboard", "wakeboard"];
 
-/** Jetboard (usado na água): só para maiores de 21 anos (o banco também confere). */
+/** Jetboard e pranchas (usados na água): só para maiores de 21 anos (o banco também confere). */
 export const JETBOARD_MIN_AGE = 21;
+
+/** Tipos só para maiores de 21 anos, com aviso de segurança na reserva e na retirada. */
+export const ADULT_ONLY_TYPES: EquipmentType[] = ["jetboard", "surfboard", "wakeboard"];
+export const isAdultOnly = (type: EquipmentType) => ADULT_ONLY_TYPES.includes(type);
+
+/** Pranchas: sem preço mínimo por hora, o Host define (decisão de 30/12/2026). */
+export const BOARD_TYPES: EquipmentType[] = ["surfboard", "wakeboard"];
+export const isBoard = (type: string) => BOARD_TYPES.includes(type as EquipmentType);
+
+/** Texto do aviso de segurança de cada tipo usado na água. */
+export function safetyKey(type: EquipmentType): "jetboardSafety" | "surfboardSafety" | "wakeboardSafety" | null {
+  if (type === "jetboard") return "jetboardSafety";
+  if (type === "surfboard") return "surfboardSafety";
+  if (type === "wakeboard") return "wakeboardSafety";
+  return null;
+}
 
 export type EquipmentHost = {
   id: string;

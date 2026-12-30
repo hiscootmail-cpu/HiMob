@@ -31,7 +31,7 @@ async function viewerState(equipmentId: string, hostId: string) {
     supabase.from("profiles").select("identity_status").eq("id", user.id).maybeSingle(),
     supabase.from("identity_submissions").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("status", "pending"),
   ]);
-  // Data de nascimento (jetboard só para maiores de 21). Sem o campo no banco ainda, pede na reserva.
+  // Data de nascimento (jetboard e pranchas: só para maiores de 21). Sem o campo no banco ainda, pede na reserva.
   const { data: born } = await supabase.from("profile_private").select("birth_date").eq("id", user.id).maybeSingle();
   return {
     isOwner: user.id === hostId,

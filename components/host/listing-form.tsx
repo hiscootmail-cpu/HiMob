@@ -260,6 +260,8 @@ function ListingFormInner({ action, mode, defaults, cityPick = null, days, draft
     { value: "ebike", icon: <EquipmentTypeIcon type="ebike" className="size-7" /> },
     { value: "eskate", icon: <EquipmentTypeIcon type="eskate" className="size-7" /> },
     { value: "jetboard", icon: <EquipmentTypeIcon type="jetboard" className="size-7" /> },
+    { value: "surfboard", icon: <EquipmentTypeIcon type="surfboard" className="size-7" /> },
+    { value: "wakeboard", icon: <EquipmentTypeIcon type="wakeboard" className="size-7" /> },
   ];
 
   const sectionClass = "flex min-w-0 flex-col gap-4 rounded-lg border border-line bg-hs-white p-4 sm:p-5";
@@ -396,7 +398,9 @@ function ListingFormInner({ action, mode, defaults, cityPick = null, days, draft
         <p className="rounded-md bg-blue-soft px-4 py-3 text-sm text-on-blue">
           {type === "jetboard"
             ? t("suggestionJetboard")
-            : suggestion
+            : type === "surfboard" || type === "wakeboard"
+              ? t("suggestionBoard")
+              : suggestion
               ? t(suggestion.tier === "capital" ? "suggestionCapital" : suggestion.min === suggestion.max ? "suggestionInteriorMin" : "suggestionInterior", {
                   city: chosenCity ? chosenCity.city : t("yourCity"),
                   min: money(suggestion.min),
@@ -405,6 +409,11 @@ function ListingFormInner({ action, mode, defaults, cityPick = null, days, draft
                 })
               : t("suggestionPickType")}
         </p>
+        {type === "wakeboard" ? (
+          <p role="note" className="rounded-md bg-surface px-4 py-3 text-sm text-hs-black">
+            {t("wakeboardOnlyBoard")}
+          </p>
+        ) : null}
         <div className="flex flex-col gap-1 rounded-md bg-surface p-4" aria-live="polite">
           {hourly ? (
             <>

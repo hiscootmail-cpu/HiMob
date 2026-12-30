@@ -13,7 +13,7 @@ import { GAP_HOURS, type Schedule } from "@/lib/availability-rules";
 import { daysBetween, rentalHours, saoPauloTime, timeSlots } from "@/lib/booking";
 import { durationText } from "@/lib/duration";
 import { breakdownFromHost, discountedBreakdown, hostHourlyPrice, listedPrice, PLATFORM_FEE_PERCENT, rentalHostAmount } from "@/lib/pricing";
-import { JETBOARD_MIN_AGE, type Equipment } from "@/lib/equipment";
+import { JETBOARD_MIN_AGE, isAdultOnly, safetyKey, type Equipment } from "@/lib/equipment";
 import { cn } from "@/lib/utils";
 import { checkCoupon, requestBooking, startConversation, toggleWaitlist, type BookingRequestState, type CouponError, type CouponPreview } from "./actions";
 
@@ -448,12 +448,12 @@ export function BookingPanel({ equipment, today, isOwner, schedule, onWaitlist =
           </button>
         )}
 
-        {/* Jetboard (decisão de 22/10/2026): aviso de segurança e só para maiores de 21 anos. */}
-        {equipment.type === "jetboard" ? (
+        {/* Jetboard e pranchas: aviso de segurança e só para maiores de 21 anos. */}
+        {isAdultOnly(equipment.type) ? (
           <div className="flex flex-col gap-3 rounded-md border border-line bg-surface p-3">
             <p role="note" className="flex gap-2 text-sm text-hs-black">
               <LifeBuoy className="mt-0.5 size-4 shrink-0" aria-hidden />
-              <span>{t("jetboardSafety", { age: JETBOARD_MIN_AGE })}</span>
+              <span>{t(safetyKey(equipment.type) ?? "jetboardSafety", { age: JETBOARD_MIN_AGE })}</span>
             </p>
             {hasBirthDate ? null : (
               <TextField
