@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { rentalHours, saoPauloTime, todayInSaoPaulo, type BookingDatesError } from "@/lib/booking";
-import { JETBOARD_MIN_AGE } from "@/lib/equipment";
+import { JETBOARD_MIN_AGE, isAdultOnly } from "@/lib/equipment";
 import { getEquipment } from "@/lib/equipment-db";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -107,10 +107,10 @@ export async function requestBooking(
   if (hours < 1) return { error: "tooShort" };
 
   const coupon = cleanCoupon(formData.get("coupon"));
-  // Jetboard (decisão de 22/10/2026): só maiores de 21 anos. A data de nascimento
-  // vem na primeira reserva de jetboard; o banco confere a idade.
+  // Jetboard e pranchas: só maiores de 21 anos. A data de nascimento vem na
+  // primeira reserva de um deles; o banco confere a idade.
   const birthDate = String(formData.get("birth_date") ?? "");
-  if (equipment.type === "jetboard" && formData.has("birth_date")) {
+  if (isAdultOnly(equipment.type) && formData.has("birth_date")) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return { error: "birthDateRequired" };
     // Na demonstração (sem banco), confere aqui: nascido depois de "hoje menos 21 anos" é menor.
     const today = todayInSaoPaulo();
@@ -125,7 +125,7 @@ export async function requestBooking(
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) redirect("/auth/login");
-    if (equipment.type === "jetboard" && birthDate) {
+    if (isAdultOnly(equipment.type) && birthDate) {
       const { error: bornError } = await supabase.rpc("set_birth_date", { p_date: birthDate });
       if (bornError && bornError.message !== "birth_date_locked") return { error: "birthDateInvalid" };
     }

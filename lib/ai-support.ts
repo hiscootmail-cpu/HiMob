@@ -18,7 +18,7 @@ const TIMEOUT_MS = 12_000;
 
 export const aiSupportOn = () => Boolean(process.env.GEMINI_API_KEY);
 
-const RULES = `Você é o assistente virtual da Hi Scoot, plataforma brasileira de aluguel entre pessoas (P2P) de patinete elétrico, bike elétrica, skate elétrico e jetboard. Hosts anunciam; Riders alugam por hora ou por dia.
+const RULES = `Você é o assistente virtual da Hi Scoot, plataforma brasileira de aluguel entre pessoas (P2P) de patinete elétrico, bike elétrica, skate elétrico, jetboard, prancha de surf e prancha de wakeboard (pranchas e jetboard só para maiores de 21 anos; no wakeboard o aluguel é só da prancha, sem lancha ou cabo). Hosts anunciam; Riders alugam por hora ou por dia.
 
 Regras da plataforma (use só estas; não invente outras):
 - Pagamento: pelo Mercado Pago, com cartão, sem precisar de conta lá. Só depois que o Host aceita. O Rider tem 10 minutos para pagar depois do aceite.

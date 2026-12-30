@@ -32,7 +32,7 @@ type Operations = {
 /** Filtro escolhido (?r=): "city:Mogi Mirim", "state:BR:São Paulo" ou "country:BR". */
 type Filter = { p_city: string | null; p_state: string | null; p_country: string | null };
 
-const TYPES = ["scooter", "ebike", "eskate", "jetboard"] as const;
+const TYPES = ["scooter", "ebike", "eskate", "jetboard", "surfboard", "wakeboard"] as const;
 const EMPTY: TypeNumbers = { published: 0, with_days: 0, in_use: 0 };
 
 /** Números de exemplo da demonstração (sem Supabase). */
@@ -45,6 +45,8 @@ const EXAMPLE: Operations = {
     ebike: { published: 3, with_days: 2, in_use: 1 },
     eskate: { published: 1, with_days: 1, in_use: 0 },
     jetboard: { published: 1, with_days: 0, in_use: 0 },
+    surfboard: { published: 0, with_days: 0, in_use: 0 },
+    wakeboard: { published: 0, with_days: 0, in_use: 0 },
   },
   pickups_today: 4,
   queue_listings: 1,
@@ -105,12 +107,14 @@ type TripDemand = {
   wants_ebike: number;
   wants_eskate: number;
   wants_jetboard: number;
+  wants_surfboard: number;
+  wants_wakeboard: number;
   equipment: number;
 };
 
 const EXAMPLE_DEMAND: TripDemand[] = [
-  { city: "Ubatuba", city_state: "SP", next7: 3, next30: 8, next90: 15, wants_scooter: 10, wants_ebike: 5, wants_eskate: 2, wants_jetboard: 4, equipment: 0 },
-  { city: "Rio de Janeiro", city_state: "RJ", next7: 1, next30: 4, next90: 9, wants_scooter: 6, wants_ebike: 4, wants_eskate: 1, wants_jetboard: 0, equipment: 2 },
+  { city: "Ubatuba", city_state: "SP", next7: 3, next30: 8, next90: 15, wants_scooter: 10, wants_ebike: 5, wants_eskate: 2, wants_jetboard: 4, wants_surfboard: 3, wants_wakeboard: 1, equipment: 0 },
+  { city: "Rio de Janeiro", city_state: "RJ", next7: 1, next30: 4, next90: 9, wants_scooter: 6, wants_ebike: 4, wants_eskate: 1, wants_jetboard: 0, wants_surfboard: 2, wants_wakeboard: 0, equipment: 2 },
 ];
 
 /** Viagens marcadas pelos Riders, por cidade (demanda futura, decisão de 22/10/2026). */
@@ -268,6 +272,8 @@ export default async function AdminOperationsPage({ searchParams }: PageProps<"/
                       <th scope="col" className="px-3 py-3 text-right font-semibold">{t("wantsEbike")}</th>
                       <th scope="col" className="px-3 py-3 text-right font-semibold">{t("wantsEskate")}</th>
                       <th scope="col" className="px-3 py-3 text-right font-semibold">{t("wantsJetboard")}</th>
+                      <th scope="col" className="px-3 py-3 text-right font-semibold">{t("wantsSurfboard")}</th>
+                      <th scope="col" className="px-3 py-3 text-right font-semibold">{t("wantsWakeboard")}</th>
                       <th scope="col" className="px-4 py-3 text-right font-semibold">{t("tripEquipment")}</th>
                     </tr>
                   </thead>
@@ -284,6 +290,8 @@ export default async function AdminOperationsPage({ searchParams }: PageProps<"/
                         <td className="px-3 py-3 text-right">{row.wants_ebike}</td>
                         <td className="px-3 py-3 text-right">{row.wants_eskate}</td>
                         <td className="px-3 py-3 text-right">{row.wants_jetboard}</td>
+                        <td className="px-3 py-3 text-right">{row.wants_surfboard}</td>
+                        <td className="px-3 py-3 text-right">{row.wants_wakeboard}</td>
                         <td className={cn("px-4 py-3 text-right font-semibold", row.equipment === 0 && "text-error")}>{row.equipment}</td>
                       </tr>
                     ))}

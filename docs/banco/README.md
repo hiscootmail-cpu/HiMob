@@ -43,3 +43,4 @@ Cidade sem oferta: `docs/banco/testes-cidade-sem-oferta.sql`, também depois de 
 Dias que se repetem e simulador: `docs/banco/testes-dias-semanais.sql`, também depois de todas as migrações.
 Central de ajuda e SOS: `docs/banco/testes-atendimento.sql`, também depois de todas as migrações.
 Preço por hora e taxa 15% + 15%: `docs/banco/testes-preco-hora.sql`, também depois de todas as migrações.
+Pranchas de surf e de wakeboard: `docs/banco/testes-pranchas.sql`, também depois de todas as migrações.

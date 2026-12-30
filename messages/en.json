@@ -342,12 +342,14 @@
     "scooter": "E-scooter",
     "ebike": "E-bike",
     "eskate": "Electric skateboard",
-    "jetboard": "Jetboard"
+    "jetboard": "Jetboard",
+    "surfboard": "Surfboard",
+    "wakeboard": "Wakeboard"
   },
   "explore": {
     "title": "Rent near you",
     "searchLabel": "Search equipment",
-    "searchPlaceholder": "Search scooter, bike, skateboard, jetboard or area",
+    "searchPlaceholder": "Search scooter, bike, skateboard, jetboard, board or area",
     "typeFilterLabel": "Equipment type",
     "filterAll": "All",
     "nearMe": "Near me",
@@ -472,6 +474,8 @@
     "couponFee": "Coupon {code}: {percent}% off the fee",
     "couponAppliedDiscount": "Coupon {code} applied: {rental}% off the rental and {fee}% off the fee.",
     "jetboardSafety": "Jetboard is only for people aged {age} or older. Always wear a life jacket, stay in areas allowed for jets and follow local rules.",
+    "surfboardSafety": "Surfboards are only for people aged {age} and over. Know how to swim, always use the leash, follow the beach flags and keep away from rocks and swimmers.",
+    "wakeboardSafety": "Wakeboards are only for people aged {age} and over. Always wear a life jacket and helmet and follow local rules. The rental is for the board only: boat or cable are not included.",
     "birthDateLabel": "Date of birth",
     "birthDateHint": "We need it once to confirm you are {age} or older. The team checks it against your ID.",
     "dayToChoose": "Choose",
@@ -714,7 +718,7 @@
     "freeWithCoupon": "Free · coupon {code}",
     "travel": {
       "title": "My trips",
-      "text": "Add the trips where you will need a scooter, bike, skateboard or jetboard, even ahead of time. From leaving to back, Explore opens in the trip city.",
+      "text": "Add the trips where you will need a scooter, bike, skateboard, jetboard or board, even ahead of time. From leaving to back, Explore opens in the trip city.",
       "add": "Add trip",
       "empty": "No trips yet.",
       "now": "Now",
@@ -733,7 +737,9 @@
         "scooter": "Scooter",
         "ebike": "Bike",
         "eskate": "Skateboard",
-        "jetboard": "Jetboard"
+        "jetboard": "Jetboard",
+        "surfboard": "Surfboard",
+        "wakeboard": "Wakeboard"
       },
       "datesHint": "Trips can't overlap. After you're back, the site goes back to your city by itself.",
       "cancel": "Cancel",
@@ -767,7 +773,7 @@
       "back": "Back to My listings",
       "subtitle": "Fill in your equipment details. The Hi Scoot team checks it before publishing.",
       "becomeTitle": "Become a Host",
-      "becomeText": "List your e-scooter, e-bike, electric skateboard or jetboard and earn with every day it is rented.",
+      "becomeText": "List your e-scooter, e-bike, electric skateboard, jetboard or board (surf and wakeboard) and earn with every rental.",
       "becomeStep1": "1. Add your equipment with photos, daily price and times.",
       "becomeStep2": "2. The Hi Scoot team checks and publishes your listing.",
       "becomeStep3": "3. You accept requests and get paid through Mercado Pago.",
@@ -796,7 +802,9 @@
         "scooter": "E-scooter",
         "ebike": "E-bike",
         "eskate": "Electric skateboard",
-        "jetboard": "Jetboard"
+        "jetboard": "Jetboard",
+        "surfboard": "Surfboard",
+        "wakeboard": "Wakeboard"
       },
       "titleLabel": "Listing title",
       "titlePlaceholder": "E.g.: 10-inch scooter",
@@ -874,6 +882,8 @@
       "suggestionInterior": "Suggestion for {city}: {min} to {max} per hour. Daily from {daily}. In tourist areas and high season, you decide.",
       "suggestionInteriorMin": "Suggestion for {city}: {min} per hour (Hi Scoot's minimum). Daily price from {daily}. For tourism and high season, you decide.",
       "suggestionJetboard": "Jetboard: set the price for your region and season.",
+      "suggestionBoard": "Board: set the hourly price for your region and season. There is no minimum price.",
+      "wakeboardOnlyBoard": "Wakeboard: the listing is for the board only. Boat or cable are not included; if you like, explain in the description how the Rider can use it.",
       "suggestionPickType": "Choose the equipment type and city to see the suggested price.",
       "yourCity": "your city",
       "riderSeesHourly": "Your listing shows <strong>{price}/hour</strong> + fee.",
@@ -901,7 +911,7 @@
       "subtitle": "Your equipment, the team review and the QR label.",
       "new": "New listing",
       "emptyTitle": "You have no listings yet",
-      "emptyText": "List your e-scooter, e-bike, electric skateboard or jetboard and start getting requests.",
+      "emptyText": "List your e-scooter, e-bike, electric skateboard, jetboard or board (surf and wakeboard) and start getting requests.",
       "review": {
         "pending": "Under review",
         "approved": "Published",
@@ -1911,7 +1921,9 @@
     "wantsEbike": "Bike",
     "tripEquipment": "Equipment there",
     "wantsEskate": "Skateboard",
-    "wantsJetboard": "Jetboard"
+    "wantsJetboard": "Jetboard",
+    "wantsSurfboard": "Surfboard",
+    "wantsWakeboard": "Wakeboard"
   },
   "cityField": {
     "placeholder": "Type and pick from the list"
@@ -1936,7 +1948,7 @@
   },
   "howItWorks": {
     "title": "How Hi Scoot works",
-    "subtitle": "Rent a scooter, bike, electric skateboard or jetboard from people in your city, by the hour or by the day.",
+    "subtitle": "Rent a scooter, bike, electric skateboard, jetboard or board (surf and wakeboard) from people in your city, by the hour or by the day.",
     "steps": {
       "find": {
         "title": "Choose",
